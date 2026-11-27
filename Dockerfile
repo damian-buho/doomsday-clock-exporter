@@ -72,7 +72,10 @@ ENV DOOMSDAY_CLOCK_EXPORTER_CACHE_TTL=86400           \
     DOOMSDAY_CLOCK_EXPORTER_LEADERS_PAGE="List of states with nuclear weapons" \
     DOOMSDAY_CLOCK_EXPORTER_SCRAPE_URL=https://thebulletin.org/wp-json/wp/v2/pages/10305
 
-COPY --chown=${B19_UID}:${B19_GID} .container/base/ /
+COPY .container/base/build.d/ /build.d/
+COPY --chown=${B19_UID}:${B19_GID} .container/base/deps/ /deps/
+COPY --chown=${B19_UID}:${B19_GID} .container/base/etc/ /etc/
+COPY .container/base/locale/ /locale/
 COPY --from=doomsday-clock-exporter-builder /export /
 
 USER 0
@@ -89,7 +92,14 @@ RUN --mount=type=bind,from=fetch,source=.,target=/fetch                         
 # hadolint ignore=DL3066 # B19_UID comes from the root
 USER ${B19_UID}
 
-COPY --chown=${B19_UID}:${B19_GID} .container/user/ /
+COPY --chown=${B19_UID}:${B19_GID} .container/user/app/ /app/
+COPY .container/user/bootstrap.d/ /bootstrap.d/
+COPY .container/user/build.d/ /build.d/
+COPY .container/user/command.d/ /command.d/
+COPY --chown=${B19_UID}:${B19_GID} .container/user/deps/ /deps/
+COPY .container/user/entrypoint.d/ /entrypoint.d/
+COPY .container/user/healthcheck.d/ /healthcheck.d/
+COPY --chown=${B19_UID}:${B19_GID} .container/user/test.d/ /test.d/
 
 ARG M6E_VERSION
 RUN --mount=type=bind,from=fetch,source=.,target=/fetch                                             \
