@@ -25,6 +25,7 @@ includes:
   - .makefile/b19/images/ubuntu.yaml
   - .makefile/b19/traits/image/attested.yaml
   - .makefile/b19/traits/image/signed.yaml
+  - .makefile/b19/traits/compose.yaml
   - .makefile/container/traits/image/malware-scan.yaml
   - .makefile/container/traits/readme/service.yaml
   - .makefile/library/languages/go.yaml
@@ -138,6 +139,19 @@ org:
         parents:
           - url: ssh://git@kiota.ch/b19/ubuntu.git
     status: maintained
+    deploy:
+      default:
+        exporter:
+          runs: exporter
+          shape: scalable
+          size: nano
+          offers:
+            metrics:
+              port: metrics
+              to: operators
+          needs:
+            internet: internet
+          trust: internal
 repositories:
   - role: mirror
     type: git
