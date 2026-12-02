@@ -25,7 +25,6 @@ includes:
   - .makefile/b19/images/ubuntu.yaml
   - .makefile/b19/traits/image/attested.yaml
   - .makefile/b19/traits/image/signed.yaml
-  - .makefile/b19/traits/compose.yaml
   - .makefile/container/traits/image/malware-scan.yaml
   - .makefile/container/traits/readme/service.yaml
   - .makefile/library/languages/go.yaml
