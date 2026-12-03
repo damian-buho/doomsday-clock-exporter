@@ -7,32 +7,47 @@
 # pf-cli-managed: yes
 
 projectfile:
+  # unit name ← org.projectfile.deploy.default
   component: exporter
   image:
+    # primary ref of org.projectfile.sinks
     repository: docker.io/damianbuho/doomsday-clock-exporter
+    # identity.version
     tag: 0.10.1
     digest: ""
+  # org.projectfile.deploy.default.exporter.shape
   shape: scalable
+  # org.projectfile.deploy.default.exporter.size
   size: nano
   ports:
+    # org.projectfile.artifacts.exporter.ports, offered by org.projectfile.deploy.default.exporter.offers.metrics, to operators
     - name: metrics
       port: 8080
       protocol: TCP
   scratch:
+    # a quarter of the memory, size nano
     - name: tmp
       path: /tmp
       sizeLimit: 32Mi
+    # an eighth of the memory, size nano
     - name: b19
       path: /run/b19
       sizeLimit: 16Mi
   probes:
+    # org.projectfile.health.readiness
     readiness:
       - readycheck.d
+    # org.projectfile.health.liveness
     liveness:
       - livecheck.d
   test:
+    # org.projectfile.health.answers
     command:
       - bash
       - -c
       - '[ "$PF_TEST_PROTOCOL" != TCP ] || exec 3<>"/dev/tcp/$PF_TEST_HOST/$PF_TEST_PORT"'
+  # org.projectfile.health.stop-timeout plus 10s
   terminationGracePeriodSeconds: 30
+  networkPolicy:
+    # org.projectfile.deploy.default.exporter.needs.internet
+    internet: true
