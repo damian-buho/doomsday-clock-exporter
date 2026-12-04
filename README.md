@@ -43,23 +43,35 @@ Save this as `compose.yaml`:
 
 services:
   exporter:
+    # primary ref of org.projectfile.sinks
     image: docker.io/damianbuho/doomsday-clock-exporter:latest
+    # shape scalable ← org.projectfile.deploy.default.exporter.shape
     restart: "unless-stopped"
+    # secure default; org.projectfile.bridge.compose.example.read-only: false disables
     read_only: true
+    # secure default
     cap_drop: [ALL]
+    # secure default
     security_opt: [no-new-privileges:true]
     tmpfs:
+      # a quarter of the memory, size nano ← org.projectfile.deploy.default.exporter.size
       - /tmp:size=32m
+      # an eighth of the memory, size nano ← org.projectfile.deploy.default.exporter.size
       - /run/b19:size=16m
     deploy:
       resources:
         limits:
+          # size nano ← org.projectfile.deploy.default.exporter.size
           cpus: "0.25"
+          # size nano ← org.projectfile.deploy.default.exporter.size
           memory: 128m
     healthcheck:
+      # org.projectfile.health.combined
       test: ["CMD", "healthcheck.d"]
+    # org.projectfile.health.stop-timeout plus 10s
     stop_grace_period: 30s
     ports:
+      # org.projectfile.deploy.default.exporter.offers.metrics, to operators
       - "127.0.0.1:8080:8080"
 ```
 
