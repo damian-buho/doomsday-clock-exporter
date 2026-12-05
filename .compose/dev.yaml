@@ -49,6 +49,9 @@ services:
     volumes:
       # org.projectfile.bridge.compose.dev.volumes
       - /etc/localtime:/etc/localtime:ro
+    ports:
+      # org.projectfile.deploy.default.exporter.offers.metrics, to operators
+      - "127.0.0.1:8080:8080"
     labels:
       # org.projectfile.bridge.compose.dev.labels
       com.docker.compose.watch: "true"
